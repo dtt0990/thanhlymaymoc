@@ -1,4 +1,1 @@
-THTTEX EQUIPMENT SALE — PUBLIC VERSION (UPDATED)
-
-Built from the latest v1.4(1) JSON supplied by the user, including the latest image removals/additions.
-Upload all files and folders in this package to GitHub Pages while keeping the folder structure unchanged.
+Upload index.html and assets to the existing GitHub Pages repository. Keep CNAME and existing Pages settings. Existing boiler image paths remain unchanged. Old stenter images can be deleted from the repository. Form opens the email client, no backend.

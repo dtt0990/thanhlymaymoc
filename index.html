@@ -12,6 +12,7 @@
   --navy-2:#13293d;
   --steel:#284458;
   --paper:#edf2f5;
+  --paper-2:#f7fafb;
   --ink:#172b39;
   --muted:#5f7584;
   --line:#d6dfe5;
@@ -19,7 +20,6 @@
   --orange-2:#ff8b3d;
   --cyan:#6bd2ff;
   --green:#6fd0b0;
-  --glass:rgba(255,255,255,.12);
   --shadow:0 18px 60px rgba(6,19,30,.14);
   --radius:18px;
 }
@@ -45,23 +45,6 @@ h3{font-size:20px;line-height:1.35}
 small,.en{color:var(--muted)}
 .en{font-style:italic}
 .wrap{max-width:1260px;margin:auto;padding:0 28px}
-.chip{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:9px 13px;border-radius:999px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  color:#dbe9f1;font-size:12px;font-weight:700;letter-spacing:.2px;
-}
-.section-kicker{
-  display:flex;align-items:center;gap:12px;
-  margin-bottom:12px;font-size:12px;font-weight:700;letter-spacing:1.4px;
-  text-transform:uppercase;color:#9a5b12;
-}
-.section-kicker:before{content:"";width:28px;height:2px;background:currentColor;border-radius:999px}
-.text-gradient{
-  background:linear-gradient(90deg,#ffffff 0%, #d9edf7 40%, #ffcb7f 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
 .header{
   position:sticky;top:0;z-index:40;
   background:rgba(255,255,255,.72);
@@ -69,11 +52,16 @@ small,.en{color:var(--muted)}
   border-bottom:1px solid rgba(23,43,57,.08);
 }
 .header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
-.brand{display:flex;align-items:center;gap:14px;font-weight:700;line-height:1.25}
-.brand img{width:64px;height:56px;object-fit:contain}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;line-height:1.25;min-width:0}
+.brand img{width:64px;height:56px;object-fit:contain;flex:0 0 auto}
 .brand small{display:block;font-size:12px;font-weight:400;color:#6b7d89}
-nav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:700}
-nav a:hover{color:#0c7ab8}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+nav a{
+  white-space:nowrap;padding:11px 13px;border-radius:12px;
+  font-size:13px;font-weight:700;color:#213445;transition:.22s ease;
+}
+nav a:hover{color:#0c7ab8;background:rgba(18,101,154,.08)}
+nav a:last-child{background:linear-gradient(135deg,var(--orange) 0%, #ffc87c 55%, var(--orange-2) 100%);color:#1b1610;box-shadow:0 10px 24px rgba(255,139,61,.18)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   padding:13px 20px;border-radius:12px;border:1px solid transparent;
@@ -90,6 +78,28 @@ nav a:hover{color:#0c7ab8}
   color:#fff;
   background:linear-gradient(135deg,#203548 0%, #2a4458 100%);
   border-color:#5b7383;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 13px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#dbe9f1;font-size:12px;font-weight:700;letter-spacing:.2px;
+}
+.section-kicker{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:12px;font-size:12px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;color:#9a5b12;
+}
+.section-kicker:before{
+  content:"";width:14px;height:14px;border-radius:4px;
+  background:linear-gradient(135deg,#6bd2ff 0%, #6fd0b0 48%, #ffb55d 100%);
+  box-shadow:0 0 0 4px rgba(107,210,255,.08), 0 8px 18px rgba(17,55,80,.16);
+  flex:0 0 auto;
+}
+.text-gradient{
+  background:linear-gradient(90deg,#ffffff 0%, #d9edf7 36%, #ffcb7f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero{
   position:relative;overflow:hidden;color:#fff;
@@ -111,14 +121,19 @@ nav a:hover{color:#0c7ab8}
 }
 .hero-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:42px}
 .hero-copy{position:relative;z-index:2}
-.hero h1{font-size:clamp(38px,5.2vw,70px);line-height:1.02;letter-spacing:-1.6px;max-width:700px}
-.hero h1 .sub{display:block;font-size:.35em;letter-spacing:0;color:#bfd1db;font-weight:500;line-height:1.35;margin-top:16px}
+.hero-top{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,5.2vw,70px);line-height:.98;letter-spacing:-1.6px;max-width:720px}
+.hero .headline-line{display:block}
+.hero .headline-accent{display:block;color:#ffd59e}
+.hero h1 .sub{display:block;font-size:.35em;letter-spacing:0;color:#bfd1db;font-weight:500;line-height:1.35;margin-top:18px}
 .capacity{display:flex;align-items:flex-end;gap:12px;margin:26px 0 14px;color:#ffd59e}
 .capacity strong{font-size:clamp(74px,9.2vw,122px);line-height:.88;letter-spacing:-5px}
 .capacity span{font-size:21px;font-weight:700;line-height:1.25}
 .hero .rich{max-width:640px;color:#d8e6ee;font-size:15px}
+.hero .rich p,.detail .rich p,.contact .rich p{margin:0 0 10px}
+.hero .rich p:last-child,.detail .rich p:last-child,.contact .rich p:last-child{margin-bottom:0}
 .hero .en{color:#b6cad6}
-.hero-top{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
 .metric{
   position:relative;padding:16px 18px 18px;border-radius:18px;overflow:hidden;
@@ -127,12 +142,9 @@ nav a:hover{color:#0c7ab8}
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   box-shadow:0 14px 36px rgba(6,20,31,.18);
 }
-.metric:before{
-  content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 40%);pointer-events:none
-}
+.metric:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 40%);pointer-events:none}
 .metric b{display:block;font-size:22px;line-height:1.1;color:#fff;margin-bottom:4px}
 .metric small{display:block;color:#c7d7e0}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero-visual{position:relative}
 .hero-photo{
   position:relative;padding:14px;border-radius:28px;overflow:hidden;
@@ -141,22 +153,13 @@ nav a:hover{color:#0c7ab8}
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 26px 60px rgba(4,12,21,.34);
 }
-.hero-photo:before{
-  content:"";position:absolute;left:18px;right:18px;top:14px;height:34%;border-radius:20px;
-  background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0));pointer-events:none
-}
-.hero-photo:after{
-  content:"";position:absolute;right:26px;bottom:24px;width:120px;height:120px;border-radius:50%;
-  background:radial-gradient(circle, rgba(107,210,255,.22), rgba(107,210,255,0) 70%);filter:blur(8px)
-}
-.hero-photo img{
-  width:100%;aspect-ratio:4/3;object-fit:contain;background:#09131b;border-radius:18px;
-  border:1px solid rgba(255,255,255,.08);
-}
+.hero-photo:before{content:"";position:absolute;left:18px;right:18px;top:14px;height:34%;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0));pointer-events:none}
+.hero-photo:after{content:"";position:absolute;right:26px;bottom:24px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle, rgba(107,210,255,.22), rgba(107,210,255,0) 70%);filter:blur(8px)}
+.hero-photo img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#09131b;border-radius:18px;border:1px solid rgba(255,255,255,.08)}
 .photo-label{display:flex;justify-content:space-between;gap:10px;padding:14px 6px 2px;font-size:12px;color:#bed0db}
 .scan{position:absolute;left:20px;right:20px;height:2px;top:16px;border-radius:999px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:.78;animation:scan 6.2s ease-in-out infinite;pointer-events:none}
 @keyframes scan{0%,100%{top:22px;opacity:0}12%,82%{opacity:.75}86%{top:85%;opacity:0}}
-.orbit, .halo{position:absolute;pointer-events:none}
+.orbit,.halo{position:absolute;pointer-events:none}
 .orbit{right:-40px;bottom:10px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
 .orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.08);inset:18px}
 .orbit:after{inset:38px}
@@ -166,121 +169,55 @@ nav a:hover{color:#0c7ab8}
 .section-head{margin-bottom:26px}
 .section-head p{color:var(--muted);margin-top:8px}
 .gallery-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
-.glass-panel{
-  position:relative;border-radius:26px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.58));
-  border:1px solid rgba(255,255,255,.72);
-  box-shadow:var(--shadow);
-}
-.glass-panel:before{
-  content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,.44),transparent);pointer-events:none
-}
-.viewer{
-  position:relative;background:linear-gradient(145deg,#0d1722,#122130 58%, #172b3c);border-radius:24px;
-  overflow:hidden;aspect-ratio:16/11;display:grid;place-items:center;padding:18px;border:1px solid rgba(255,255,255,.06);
-}
-.viewer:before{
-  content:"";position:absolute;inset:0;background:radial-gradient(circle at top left, rgba(107,210,255,.16), transparent 24%),radial-gradient(circle at bottom right, rgba(255,181,93,.12), transparent 28%);pointer-events:none
-}
+.glass-panel{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.58));border:1px solid rgba(255,255,255,.72);box-shadow:var(--shadow)}
+.glass-panel:before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,.44),transparent);pointer-events:none}
+.viewer{position:relative;background:linear-gradient(145deg,#0d1722,#122130 58%, #172b3c);border-radius:24px;overflow:hidden;aspect-ratio:16/11;display:grid;place-items:center;padding:18px;border:1px solid rgba(255,255,255,.06)}
+.viewer:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top left, rgba(107,210,255,.16), transparent 24%),radial-gradient(circle at bottom right, rgba(255,181,93,.12), transparent 28%);pointer-events:none}
 .viewer img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;border-radius:14px}
-.control,.zoom{
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-}
-.control{
-  position:absolute;top:50%;transform:translateY(-50%);width:42px;height:46px;font-size:25px;
-  border:1px solid rgba(255,255,255,.26);background:rgba(12,24,43,.78);color:#fff;border-radius:12px
-}
+.control,.zoom{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.control{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:46px;font-size:25px;border:1px solid rgba(255,255,255,.26);background:rgba(12,24,43,.78);color:#fff;border-radius:12px}
 .prev{left:14px}.next{right:14px}
 .zoom{position:absolute;right:16px;top:16px;background:rgba(16,30,43,.75);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:9px 13px;font-size:12px}
 .counter{position:absolute;bottom:16px;left:16px;color:#fff;background:rgba(16,30,43,.72);padding:5px 11px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.16)}
 .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.thumb{
-  position:relative;padding:4px;border:1px solid #d7e2e7;background:#edf3f6;border-radius:14px;overflow:hidden;
-  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
-}
+.thumb{position:relative;padding:4px;border:1px solid #d7e2e7;background:#edf3f6;border-radius:14px;overflow:hidden;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
 .thumb:hover{transform:translateY(-2px)}
 .thumb[aria-pressed=true]{border-color:#e28d2b;box-shadow:0 10px 28px rgba(255,181,93,.22);background:linear-gradient(180deg,#fff7ea,#fff2e2)}
 .thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .thumb span{position:absolute;bottom:7px;left:7px;background:rgba(16,30,43,.9);color:#fff;font-size:10px;padding:2px 7px;border-radius:999px}
 .spec-panel{padding:22px}
 .spec-panel h3{margin-bottom:14px}
-.spec-hero{
-  margin-bottom:16px;padding:16px 16px 14px;border-radius:18px;color:#fff;
-  background:linear-gradient(135deg,#12283a 0%, #17364a 58%, #2a4d5d 100%);
-  box-shadow:0 14px 32px rgba(9,25,38,.22)
-}
+.spec-hero{margin-bottom:16px;padding:16px 16px 14px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#12283a 0%, #17364a 58%, #2a4d5d 100%);box-shadow:0 14px 32px rgba(9,25,38,.22)}
 .spec-hero b{display:block;font-size:34px;line-height:1;color:#ffd59e}
 .spec-hero small{color:#cde0ea}
 .spec{padding:14px 0;border-bottom:1px solid var(--line)}
 .spec:last-child{border:0}
 .spec dt{font-size:12px;color:var(--muted)}
-.spec dd{margin:4px 0 0;font-size:16px;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.spec dd{margin:4px 0 0;font-size:16px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
 .detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.detail{
-  position:relative;padding:24px;border-radius:24px;overflow:hidden;
-  background:linear-gradient(180deg,#ffffff 0%, #f9fbfc 100%);
-  border:1px solid rgba(23,43,57,.08);box-shadow:var(--shadow)
-}
-.detail:before{
-  content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.9),transparent 38%);pointer-events:none
-}
-.detail:after{
-  content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle, rgba(107,210,255,.14), rgba(107,210,255,0) 72%);pointer-events:none
-}
-.index{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:44px;height:44px;padding:0 12px;border-radius:14px;margin-bottom:14px;
-  background:linear-gradient(135deg,#102335 0%, #1d4155 100%);color:#ffd59e;font-size:13px;font-weight:700;letter-spacing:1px;
-  box-shadow:0 12px 24px rgba(16,35,53,.18)
-}
+.detail{position:relative;padding:24px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#ffffff 0%, #f9fbfc 100%);border:1px solid rgba(23,43,57,.08);box-shadow:var(--shadow)}
+.detail:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.9),transparent 38%);pointer-events:none}
+.detail:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle, rgba(107,210,255,.14), rgba(107,210,255,0) 72%);pointer-events:none}
+.index{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 12px;border-radius:14px;margin-bottom:14px;background:linear-gradient(135deg,#102335 0%, #1d4155 100%);color:#ffd59e;font-size:13px;font-weight:700;letter-spacing:1px;box-shadow:0 12px 24px rgba(16,35,53,.18)}
 .detail h3{margin-bottom:12px}
-.rich{white-space:pre-wrap;overflow-wrap:anywhere}
+.rich{white-space:normal;overflow-wrap:anywhere}
 .detail .rich{font-size:14px}
-.process{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:14px
-}
-.step{
-  position:relative;padding:20px 16px 16px;border-radius:22px;
-  background:linear-gradient(180deg,#fff 0%, #f7fafb 100%);
-  border:1px solid rgba(23,43,57,.08);box-shadow:var(--shadow);overflow:hidden
-}
-.step:before{
-  content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,#6bd2ff 0%, #6fd0b0 45%, #ffb55d 100%)
-}
-.step span{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:52px;height:52px;border-radius:16px;margin-bottom:12px;
-  background:linear-gradient(135deg,#102235 0%, #24485c 100%);
-  color:#ffd59e;font-weight:700;font-size:21px;box-shadow:0 14px 24px rgba(10,22,34,.18)
-}
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{position:relative;padding:20px 16px 16px;border-radius:22px;background:linear-gradient(180deg,#fff 0%, #f7fafb 100%);border:1px solid rgba(23,43,57,.08);box-shadow:var(--shadow);overflow:hidden}
+.step:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,#6bd2ff 0%, #6fd0b0 45%, #ffb55d 100%)}
+.step span{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;margin-bottom:12px;background:linear-gradient(135deg,#102235 0%, #24485c 100%);color:#ffd59e;font-weight:700;font-size:21px;box-shadow:0 14px 24px rgba(10,22,34,.18)}
 .step b,.step small{display:block}
 .step b{font-size:15px;line-height:1.45}
 .step small{font-size:12px;margin-top:4px}
-.contact{
-  position:relative;overflow:hidden;color:#fff;padding:64px 0;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(107,210,255,.12), transparent 24%),
-    radial-gradient(circle at 85% 25%, rgba(255,181,93,.1), transparent 20%),
-    linear-gradient(135deg,#0f1d2c 0%, #13293d 42%, #1b4250 100%);
-}
+.contact{position:relative;overflow:hidden;color:#fff;padding:64px 0;background:radial-gradient(circle at 15% 15%, rgba(107,210,255,.12), transparent 24%),radial-gradient(circle at 85% 25%, rgba(255,181,93,.1), transparent 20%),linear-gradient(135deg,#0f1d2c 0%, #13293d 42%, #1b4250 100%)}
 .contact:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;opacity:.28;pointer-events:none}
 .contact-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:42px}
 .contact h2{font-size:clamp(30px,3.5vw,44px);line-height:1.16}
 .contact .rich{margin-top:18px;color:#d8e6ee}
 .contact .en{color:#bad0db}
-.contact-info{
-  margin:24px 0;display:grid;gap:8px;padding:18px 18px 16px;border-radius:20px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
-}
+.contact-info{margin:24px 0;display:grid;gap:8px;padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .contact-info a{text-decoration:underline;text-underline-offset:4px}
-.form{
-  padding:26px;border-radius:26px;color:var(--ink);
-  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.78));
-  border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 22px 52px rgba(3,12,20,.18);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
-}
+.form{padding:26px;border-radius:26px;color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.78));border:1px solid rgba(255,255,255,.7);box-shadow:0 22px 52px rgba(3,12,20,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .form label{display:block;font-size:13px;font-weight:700;margin-top:12px}
 .form input,.form textarea{width:100%;padding:13px 14px;border:1px solid #cad7df;border-radius:14px;background:rgba(248,250,251,.9)}
 .form textarea{min-height:110px;resize:vertical}
@@ -300,23 +237,45 @@ dialog::backdrop{background:#000d}
 :focus-visible{outline:3px solid #e69537;outline-offset:3px}
 @media(max-width:980px){
   .hero-grid,.gallery-grid,.contact-grid{grid-template-columns:1fr;gap:26px}
-  .metric-grid,.detail-grid{grid-template-columns:1fr}
-  .process{grid-template-columns:repeat(3,1fr)}
-  nav{gap:14px}.hero{padding:42px 0}.hero-photo img{aspect-ratio:16/10}.section{padding:48px 0}
+  .detail-grid{grid-template-columns:1fr}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .metric-grid{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:42px 0}
+  .hero-photo img{aspect-ratio:16/10}
+  .section{padding:52px 0}
+}
+@media(max-width:760px){
+  .header .wrap{min-height:auto;padding-top:12px;padding-bottom:12px;align-items:flex-start;flex-direction:column}
+  .brand{width:100%}
+  nav{width:100%;overflow:auto;flex-wrap:nowrap;justify-content:flex-start;padding-bottom:2px;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:0 0 auto;background:rgba(18,101,154,.06)}
+  nav a:last-child{box-shadow:none}
+  .hero h1{font-size:clamp(34px,10.5vw,54px)}
+  .hero h1 .sub{font-size:.42em}
+  .photo-label{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:640px){
   .wrap{padding:0 17px}
-  .header .wrap{min-height:66px}
-  .brand img{width:44px;height:42px}.brand{font-size:13px;gap:8px}.brand small{font-size:10px}
-  nav a:not(.btn){display:none}
-  nav .btn{font-size:11px;padding:10px 12px}
-  .hero h1{letter-spacing:-.6px}
-  .capacity strong{font-size:72px}
+  .brand img{width:44px;height:42px}
+  .brand{font-size:13px;gap:8px}.brand small{font-size:10px}
+  .hero{padding:34px 0}
+  .hero h1{max-width:none}
+  .capacity{margin:18px 0 12px}
+  .capacity strong{font-size:72px;letter-spacing:-3px}
+  .capacity span{font-size:18px}
+  .hero .rich{font-size:14px}
   .metric-grid{grid-template-columns:1fr 1fr}
-  .process{grid-template-columns:1fr 1fr}
-  .thumbs{gap:6px}
+  .metric:last-child{grid-column:1 / -1}
+  .actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .btn{width:100%}
+  .thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .control{width:38px;height:42px;font-size:22px}
+  .zoom{padding:8px 11px;font-size:11px}
+  .spec-panel,.detail,.form{padding:18px}
+  .process{grid-template-columns:1fr}
+  .contact h2{font-size:30px}
   .footer .wrap{flex-direction:column;padding-bottom:66px}
-  .form{padding:18px}
   .float{bottom:10px;right:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -332,8 +291,9 @@ dialog::backdrop{background:#000d}
     </a>
     <nav>
       <a href="#gallery">Hình ảnh | Gallery</a>
-      <a href="#specs">Thông số | Specs</a>
-      <a class="btn primary" href="#contact">Liên hệ | Contact</a>
+      <a href="#details">Thông tin | Details</a>
+      <a href="#process">Quy trình | Process</a>
+      <a href="#contact">Liên hệ | Contact</a>
     </nav>
   </div>
 </header>
@@ -347,13 +307,19 @@ dialog::backdrop{background:#000d}
           <span class="chip">On-site inspection available</span>
         </div>
         <div class="section-kicker" style="color:#ffb55d">Boiler asset | Thanh lý thiết bị</div>
-        <h1><span class="text-gradient">Lò hơi công nghiệp</span><span class="sub">MARTECH MCO-15 | Công suất hơi 15 tấn/giờ</span></h1>
+        <h1>
+          <span class="headline-line text-gradient">Lò hơi</span>
+          <span class="headline-accent">công nghiệp</span>
+          <span class="sub">MARTECH MCO-15 | Công suất hơi 15 tấn/giờ</span>
+        </h1>
         <div class="capacity">
           <strong>15</strong>
           <span>tấn/giờ<br>tons/hour</span>
         </div>
-        <div class="rich">Hệ thống lò hơi công nghiệp công suất 15 tấn/giờ, phù hợp cho đơn vị quan tâm đến thiết bị sản xuất công nghiệp, cần xem thực tế và trao đổi trực tiếp trước khi quyết định.
-<span class="en">Industrial steam boiler with 15 tons/hour capacity, suitable for buyers who want to inspect the equipment on site and discuss directly before making a decision.</span></div>
+        <div class="rich">
+          <p>Hệ thống lò hơi công nghiệp công suất 15 tấn/giờ, phù hợp cho đơn vị quan tâm đến thiết bị sản xuất công nghiệp và cần xem thực tế trước khi trao đổi trực tiếp.</p>
+          <p class="en">Industrial steam boiler with 15 tons/hour capacity, suitable for buyers who want to inspect the equipment on site before direct commercial discussion.</p>
+        </div>
         <div class="actions">
           <a class="btn primary" href="#contact">Đăng ký xem thiết bị</a>
           <a class="btn secondary" href="#gallery">Xem bộ ảnh thực tế</a>
@@ -412,11 +378,9 @@ dialog::backdrop{background:#000d}
           <dl>
             <div class="spec"><dt>Hãng | Manufacturer</dt><dd>MARTECH</dd></div>
             <div class="spec"><dt>Model</dt><dd>MCO-15 (hybrid)</dd></div>
-            <div class="spec"><dt>Loại lò | Type</dt><dd>Dạng ống nước, 2 balong, 3 pass, đốt đa nhiên liệu
-Water-tube, 2 drum, 3 pass, multi-fuel fired</dd></div>
+            <div class="spec"><dt>Loại lò | Type</dt><dd>Dạng ống nước, 2 balong, 3 pass, đốt đa nhiên liệu | Water-tube, 2 drum, 3 pass, multi-fuel fired</dd></div>
             <div class="spec"><dt>Năm | Year</dt><dd>2012</dd></div>
-            <div class="spec"><dt>Tình trạng kiểm tra | Inspection</dt><dd>Có thể kiểm tra thực tế
-On-site inspection available</dd></div>
+            <div class="spec"><dt>Tình trạng kiểm tra | Inspection</dt><dd>Có thể kiểm tra thực tế | On-site inspection available</dd></div>
           </dl>
           <a class="btn primary" href="#contact">Trao đổi thông tin</a>
         </aside>
@@ -434,34 +398,38 @@ On-site inspection available</dd></div>
         <article class="detail">
           <span class="index">01</span>
           <h3>Tình trạng & kiểm tra</h3>
-          <div class="rich"><strong>Có thể sắp xếp kiểm tra thực tế theo lịch hẹn.</strong>
-Tình trạng vận hành, kiểm định, áp suất làm việc và các thông tin kỹ thuật khác sẽ được cập nhật sau khi xác nhận.
-<span class="en"><strong>On-site inspection can be arranged by appointment.</strong>
-Operating condition, inspection status, working pressure and other technical information will be updated after confirmation.</span></div>
+          <div class="rich">
+            <p><strong>Có thể sắp xếp kiểm tra thực tế theo lịch hẹn.</strong> Tình trạng vận hành, kiểm định, áp suất làm việc và các thông tin kỹ thuật khác sẽ được cập nhật sau khi xác nhận.</p>
+            <p class="en"><strong>On-site inspection can be arranged by appointment.</strong> Operating condition, inspection status, working pressure and other technical information will be updated after confirmation.</p>
+          </div>
         </article>
 
         <article class="detail">
           <span class="index">02</span>
           <h3>Phạm vi cung cấp</h3>
-          <div class="rich">Các hạng mục đi kèm như hệ thống điều khiển, bơm, đầu đốt, phụ kiện và tài liệu kỹ thuật sẽ được xác nhận trong quá trình trao đổi.
-<span class="en">Included items such as control system, pumps, burner, accessories and technical documents will be confirmed during discussion.</span></div>
+          <div class="rich">
+            <p>Các hạng mục đi kèm như hệ thống điều khiển, bơm, đầu đốt, phụ kiện và tài liệu kỹ thuật sẽ được xác nhận trong quá trình trao đổi.</p>
+            <p class="en">Included items such as control system, pumps, burner, accessories and technical documents will be confirmed during discussion.</p>
+          </div>
         </article>
 
         <article class="detail">
           <span class="index">03</span>
           <h3>Lý do thanh lý</h3>
-          <div class="rich">Thiết bị được đưa vào danh mục thanh lý theo kế hoạch sắp xếp và nâng cấp hệ thống sản xuất của Công ty.
-<span class="en">The equipment is being made available as part of the Company's production system restructuring and upgrade plan.</span></div>
+          <div class="rich">
+            <p>Thiết bị được đưa vào danh mục thanh lý theo kế hoạch sắp xếp và nâng cấp hệ thống sản xuất của Công ty.</p>
+            <p class="en">The equipment is being made available as part of the Company's production system restructuring and upgrade plan.</p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="process">
     <div class="wrap">
       <div class="section-head">
         <div class="section-kicker">03 | Quy trình trao đổi</div>
-        <h2>Discussion process | Quy trình làm việc</h2>
+        <h2>Quy trình làm việc | Discussion process</h2>
       </div>
       <div class="process">
         <div class="step"><span>01</span><b>Yêu cầu thông tin</b><small>Request information</small></div>
@@ -478,8 +446,10 @@ Operating condition, inspection status, working pressure and other technical inf
       <div>
         <div class="section-kicker" style="color:#ffb55d">04 | Liên hệ & xem thiết bị</div>
         <h2>Liên hệ để trao đổi và xem thiết bị trực tiếp<br><span style="font-weight:400;font-size:.62em;color:#c8d9e3">Contact for discussion & inspection</span></h2>
-        <div class="rich">Khách hàng quan tâm vui lòng liên hệ để trao đổi thông tin, sắp xếp xem thiết bị và thương lượng trực tiếp.
-<span class="en">Interested buyers are welcome to contact us for further information, on-site inspection and direct commercial discussion.</span></div>
+        <div class="rich">
+          <p>Khách hàng quan tâm vui lòng liên hệ để trao đổi thông tin, sắp xếp xem thiết bị và thương lượng trực tiếp.</p>
+          <p class="en">Interested buyers are welcome to contact us for further information, on-site inspection and direct commercial discussion.</p>
+        </div>
         <div class="contact-info">
           <b>Tran Hiep Thanh Textile Corporation (THTTEX)</b>
           <span>Vietnam</span>
@@ -578,7 +548,8 @@ $('inquiry').addEventListener('submit',ev=>{
     'Contact: '+$('reply').value,
     '',
     $('message').value || defaultMessage
-  ].join('\n');
+  ].join('
+');
   location.href='mailto:linhlv@thttextile.com.vn?subject='+encodeURIComponent('Boiler inquiry - THTTEX')+'&body='+encodeURIComponent(body);
 });
 addEventListener('scroll',()=>{
