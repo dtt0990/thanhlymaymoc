@@ -548,8 +548,7 @@ $('inquiry').addEventListener('submit',ev=>{
     'Contact: '+$('reply').value,
     '',
     $('message').value || defaultMessage
-  ].join('
-');
+  ].join('\n');
   location.href='mailto:linhlv@thttextile.com.vn?subject='+encodeURIComponent('Boiler inquiry - THTTEX')+'&body='+encodeURIComponent(body);
 });
 addEventListener('scroll',()=>{
